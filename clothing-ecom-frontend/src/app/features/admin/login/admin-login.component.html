@@ -1,0 +1,29 @@
+<div class="admin-login-shell">
+  <div class="card">
+      <div class="top-actions">
+        <a class="back" routerLink="/">← Back to site</a>
+      </div>
+      <h3>Administrator Sign In</h3>
+    <p class="subtitle">Manage products, orders and customers</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label>Email</label>
+        <input formControlName="email" type="email" [class.invalid]="form.get('email')?.invalid && form.get('email')?.touched" />
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input formControlName="password" type="password" [class.invalid]="form.get('password')?.invalid && form.get('password')?.touched" />
+      </div>
+
+      <div *ngIf="error" class="error">{{ error }}</div>
+
+      <button class="primary" type="submit" [disabled]="loading">{{ loading ? 'Signing in...' : 'Sign in' }}</button>
+    </form>
+
+    <div class="help">
+      <small>If you don't have an admin account, contact the site owner.</small>
+    </div>
+  </div>
+</div>

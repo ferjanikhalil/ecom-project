@@ -1,0 +1,30 @@
+.product-form { padding: 2rem; max-width: 800px; }
+.product-form label { display: block; margin-bottom: .25rem; }
+.product-form div { margin-bottom: 1rem; }
+.product-form .row.image-row{display:flex;gap:1rem;align-items:center}
+.product-form .preview img{width:120px;height:120px;object-fit:cover;border-radius:6px;border:1px solid #e5e7eb}
+
+.product-form .colors-section { margin-top:18px; border-top:1px dashed #e6e6e6; padding-top:12px; }
+.product-form .colors-list { display:flex; flex-direction:column; gap:12px; }
+.product-form .color-item{ display:flex; gap:12px; align-items:center; background:#fff; padding:8px; border-radius:8px; box-shadow:0 6px 18px rgba(11,18,32,0.04); }
+.product-form .color-meta { flex:1; }
+.product-form .color-upload { width:220px; display:flex; gap:8px; align-items:center; }
+.product-form .thumb img{ width:64px; height:64px; object-fit:cover; border-radius:6px; }
+.product-form .color-actions { width:80px; }
+.product-form .add-color { margin-top:8px }
+
+.product-form .sizes-section { margin-top:18px; border-top:1px dashed #e6e6e6; padding-top:12px; }
+.product-form .sizes-input { display:flex; gap:8px; align-items:center; }
+.product-form .sizes-input input { padding:8px 10px; border-radius:6px; border:1px solid #e6e6e6 }
+.product-form .sizes-list { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap }
+.product-form .size-chip { background:#fff; border:1px solid #e6e6e6; padding:6px 10px; border-radius:8px; display:inline-flex; gap:8px; align-items:center }
+.product-form .size-chip button { border:none; background:transparent; cursor:pointer; font-size:12px }
+
+.product-form .palette-row { margin-bottom: 12px; }
+.product-form .swatch-palette { display:flex; gap:8px; align-items:center; margin-top:6px; }
+.product-form .swatch { width:36px; height:36px; border-radius:8px; border:1px solid #e6e6e6; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; background:#fff; }
+.product-form .swatch .swatch-dot { width:20px; height:20px; border-radius:50%; display:block; box-shadow:0 1px 0 rgba(0,0,0,0.05); }
+.product-form .swatch.custom { font-weight:700; font-size:18px; }
+.product-form .color-field{ display:flex; gap:12px; align-items:center }
+.product-form .swatch-dot.large{ width:36px; height:36px; border-radius:6px; border:1px solid rgba(0,0,0,0.06) }
+.product-form .color-name{ font-size:14px; color:#111827 }

@@ -1,0 +1,207 @@
+/* Consistent grid for product list: use a single source of layout truth.
+   .products-grid is the grid container. It fills the available container width
+   (up to max-width) and distributes 4 equal columns on desktop. Responsive
+   breakpoints reduce the column count automatically.
+*/
+
+.products-section .products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 36px; /* keep cards spaced apart but allow grid to use more horizontal space */
+  width: 100%;
+  max-width: 1600px; /* expand max-width so page edges are used on wide screens */
+  margin: 0 auto; /* center the grid */
+  padding: 0 12px; /* reduce outer padding so cards are closer to edges */
+}
+
+.products-section .products-grid > .product-item {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Important: allow grid children to shrink properly in all browsers */
+.products-section .products-grid, .products-section .products-grid > * {
+  min-width: 0;
+}
+
+/* ---- Professional visual polish ---- */
+.product-list-container {
+  padding: 36px 0 56px;
+  background: #fff;
+}
+
+/* Header aligned to the grid width and split into left/right */
+.product-list-container .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1600px;
+  margin: 0 auto 18px;
+  padding: 0 12px;
+  gap: 12px;
+  border-bottom: 1px solid rgba(16,24,40,0.06);
+  padding-bottom: 18px;
+}
+
+.product-list-container .page-header .header-left h1 {
+  font-size: 28px;
+  margin: 0 0 6px 0;
+  color: #0f172a;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.product-list-container .page-header .header-left .subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.product-list-container .page-header .header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-list-container .page-header .results-count {
+  font-size: 13px;
+  color: #374151;
+}
+
+.product-item {
+  box-sizing: border-box;
+}
+
+/* Ensure the mat-card inside each grid cell fills the cell and doesn't introduce extra width */
+.product-item .mat-card,
+.product-item app-product-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.product-item app-product-card,
+.product-item .mat-card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	border-radius: 8px;
+	overflow: hidden;
+	transition: transform .18s ease, box-shadow .18s ease;
+	box-shadow: 0 1px 6px rgba(16,24,40,0.06);
+	background: #fff;
+}
+
+/* Image box sizing is handled in product-card component styles; keep defaults here */
+
+.product-item app-product-card:hover,
+.product-item .mat-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 8px 24px rgba(16,24,40,0.12);
+}
+
+/* Images are sized and cropped within the product-card component for consistent behavior */
+
+/* Image sizing moved to `product-card.component.scss` (component scoped) to avoid conflicts */
+
+/* Keep the card content visible and pinned below the image */
+.product-item app-product-card,
+.product-item .mat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-item .mat-card-content {
+  flex: 1 1 auto;
+}
+
+.product-item .mat-card-actions {
+  margin-top: 8px;
+}
+
+/* Clamp long titles to two lines with ellipsis */
+.product-title {
+  font-size: 16px;
+  line-height: 1.2;
+  margin: 6px 0 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-item .mat-card-content {
+  padding: 16px 20px; /* increase horizontal padding inside each card */
+}
+
+.product-item .mat-card-actions {
+	padding: 10px 14px 14px;
+}
+
+/* Tidy pagination */
+.pagination-container {
+	margin-top: 20px;
+	display: flex;
+	justify-content: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .products-section .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .products-section .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .products-section .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Improve spacing for very wide screens */
+@media (min-width: 1600px) {
+  .products-section .products-grid {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 1600px;
+  }
+}
+
+/* Top filter toolbar (visual only) */
+.products-section .filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin: 8px 0 18px;
+}
+
+.products-section .filter-toolbar .filter-item {
+  font-size: 13px;
+  color: #333;
+  padding: 6px 8px;
+}
+
+.products-section .results-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: #666;
+}
+
+/* color swatch dot used in the reference - simple visual enhancement */
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.12) inset;
+  border: 1px solid rgba(0,0,0,0.06);
+}

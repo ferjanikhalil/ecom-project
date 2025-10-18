@@ -1,0 +1,90 @@
+.about-page {
+  padding: 28px 20px 60px;
+  color: #111;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .about-hero {
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), transparent);
+    padding: 28px 0 18px;
+
+    .about-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+  }
+
+  .about-container {
+    padding-top: 18px;
+    display: block;
+  }
+
+  .hero-copy {
+    h1 { font-size: 36px; margin: 0 0 10px; }
+    .lead { color: #6b7280; margin-bottom: 10px; font-size: 1.05rem; }
+    .micro { color: #9ca3af; font-size: 0.95rem; }
+  }
+
+  .about-media {
+    .media-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 8px 30px rgba(11,18,32,0.04);
+      height: 100%;
+
+      .embed-image {
+        width: 100%;
+        height: auto;
+        max-height: 640px;
+        object-fit: contain;
+        border-radius: 8px;
+        display: block;
+        background: #fff;
+        padding: 8px;
+      }
+    }
+  }
+
+  .values {
+    padding: 18px 0 6px;
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .value { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 6px 20px rgba(11,18,32,0.03);
+      .icon { font-size: 22px; margin-bottom: 8px; }
+      h4 { margin: 6px 0; }
+      p { color: #6b7280; font-size: 0.95rem; }
+    }
+  }
+
+  .team-cta {
+    display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: start; padding-bottom: 24px;
+
+    .team-grid { display: flex; gap: 16px; margin-top: 8px; }
+    .member { display:flex; align-items:center; gap:12px; background:#fff; padding:12px; border-radius:8px; box-shadow:0 6px 20px rgba(11,18,32,0.03); }
+    .avatar { background:#e6eef8; width:48px; height:48px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+    .meta .name{ font-weight:600 }
+    .meta .role{ font-size:0.9rem; color:#6b7280 }
+
+    .cta { background:#fff; padding:18px; border-radius:10px; box-shadow:0 6px 20px rgba(11,18,32,0.03);
+      h3{ margin:0 0 6px }
+      p{ color:#6b7280; margin-bottom:12px }
+      .btn.primary{ text-decoration:none; padding:10px 14px; border-radius:8px; color:#fff; background:linear-gradient(90deg,#6c63ff,#00c6ff) }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .about-hero-inner { grid-template-columns: 1fr; }
+    .team-cta { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+  }
+}

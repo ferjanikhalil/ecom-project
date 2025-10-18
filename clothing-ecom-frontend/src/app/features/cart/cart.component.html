@@ -1,0 +1,147 @@
+<div class="cart-container">
+  <div class="container">
+    <div class="cart-header">
+      <h1>Shopping Cart</h1>
+      <p *ngIf="cart.items.length > 0">{{cart.count}} items in your cart</p>
+    </div>
+
+    <div *ngIf="loading" class="loading-container">
+      <mat-spinner></mat-spinner>
+    </div>
+
+    <div *ngIf="!loading && cart.items.length === 0" class="empty-cart">
+      <mat-icon class="empty-cart-icon">shopping_cart</mat-icon>
+      <h2>Your cart is empty</h2>
+      <p>Add some products to get started</p>
+      <button mat-raised-button color="primary" (click)="continueShopping()">
+        Continue Shopping
+      </button>
+    </div>
+
+    <div *ngIf="!loading && cart.items.length > 0" class="cart-content">
+      <div fxLayout="row wrap" fxLayoutGap="32px" fxLayout.lt-md="column">
+        
+        <!-- Cart Items -->
+        <div fxFlex="70" fxFlex.lt-md="100">
+          <mat-card class="cart-items-card">
+            <mat-card-header>
+              <mat-card-title>Items</mat-card-title>
+              <button mat-button color="warn" (click)="clearCart()" class="clear-cart-btn">
+                Clear Cart
+              </button>
+            </mat-card-header>
+            
+            <mat-card-content>
+              <div class="cart-item" *ngFor="let item of cart.items; trackBy: trackByItemId">
+                <div class="item-image">
+        <img [src]="item.selected_image ? (item.selected_image) : getCartItemImage(item)"
+           [alt]="item.product.name">
+          <div class="cart-debug" style="font-size:11px;color:#666;margin-top:6px;">
+            <div><strong>dbg:</strong> selImg: {{ item.selected_image || '—' }}</div>
+            <div><strong>dbg:</strong> color: {{ item.color || '—' }} | size: {{ item.size || '—' }}</div>
+          </div>
+                </div>
+                
+                <div class="item-details">
+                  <h3>{{item.product.name}}</h3>
+                  <p class="item-brand" *ngIf="item.product.brand">{{item.product.brand}}</p>
+                  <div class="item-options">
+                    <span *ngIf="item.size" class="option">Size: {{item.size}}</span>
+                    <span *ngIf="item.color" class="option">Color: {{item.color}}</span>
+                  </div>
+                </div>
+
+                <div class="item-quantity">
+                  <label>Quantity:</label>
+                  <div class="quantity-controls">
+                    <button mat-icon-button 
+                            (click)="updateQuantity(item, item.quantity - 1)"
+                            [disabled]="item.quantity <= 1 || isUpdating(item.id)">
+                      <mat-icon>remove</mat-icon>
+                    </button>
+                    
+                    <span class="quantity-display">
+                      <mat-spinner diameter="16" *ngIf="isUpdating(item.id)"></mat-spinner>
+                      <span *ngIf="!isUpdating(item.id)">{{item.quantity}}</span>
+                    </span>
+                    
+                    <button mat-icon-button 
+                            (click)="updateQuantity(item, item.quantity + 1)"
+                            [disabled]="item.quantity >= item.product.stock_quantity || isUpdating(item.id)">
+                      <mat-icon>add</mat-icon>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="item-pricing">
+                  <div class="unit-price">
+                    ${{item.product.sale_price || item.product.price}}
+                    <span class="original-price" *ngIf="item.product.sale_price">
+                      ${{item.product.price}}
+                    </span>
+                  </div>
+                  <div class="total-price">
+                    <strong>${{getItemTotal(item).toFixed(2)}}</strong>
+                  </div>
+                </div>
+
+                <div class="item-actions">
+                  <button mat-icon-button color="warn" (click)="removeItem(item)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Cart Summary -->
+        <div fxFlex="30" fxFlex.lt-md="100">
+          <mat-card class="cart-summary-card">
+            <mat-card-header>
+              <mat-card-title>Order Summary</mat-card-title>
+            </mat-card-header>
+            
+            <mat-card-content>
+              <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>${{cart.total.toFixed(2)}}</span>
+              </div>
+              
+              <div class="summary-row">
+                <span>Tax (10%):</span>
+                <span>${{(cart.total * 0.1).toFixed(2)}}</span>
+              </div>
+              
+              <div class="summary-row">
+                <span>Shipping:</span>
+                <span>$10.00</span>
+              </div>
+              
+              <mat-divider></mat-divider>
+              
+              <div class="summary-row total">
+                <span><strong>Total:</strong></span>
+                <span><strong>${{(cart.total + (cart.total * 0.1) + 10).toFixed(2)}}</strong></span>
+              </div>
+            </mat-card-content>
+
+            <mat-card-actions>
+              <button mat-raised-button color="primary" 
+                      class="checkout-btn"
+                      (click)="proceedToCheckout()">
+                Proceed to Checkout
+              </button>
+              
+              <button mat-stroked-button 
+                      class="continue-shopping-btn"
+                      (click)="continueShopping()">
+                Continue Shopping
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

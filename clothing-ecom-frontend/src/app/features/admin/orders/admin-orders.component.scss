@@ -1,0 +1,48 @@
+.orders {
+	padding: 2rem;
+	color: #222;
+}
+
+.orders h2 {
+	margin-bottom: 1rem;
+	font-weight: 600;
+}
+
+.orders-list {
+	display:flex; flex-direction:column; gap:14px;
+}
+
+.order-card {
+	background:#fff; border-radius:12px; padding:16px; box-shadow:0 12px 30px rgba(10,20,40,0.06); display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+
+.order-meta { display:flex; flex-direction:column; gap:6px; }
+
+.order-actions { display:flex; gap:8px; align-items:center; }
+
+.order-actions button, .orders button {
+	background: #1f6feb; color: #fff; border: none; padding: 8px 12px; border-radius:8px; cursor:pointer; font-size: 13px;
+}
+
+.orders button[disabled] {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.orders select {
+	padding: 6px 8px;
+	border-radius: 6px;
+	border: 1px solid #ddd;
+}
+
+.orders .error {
+	background: #fff5f5;
+	border: 1px solid #f5c6cb;
+	color: #b71c1c;
+	border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+	.order-card { flex-direction:column; align-items:flex-start; }
+	.order-actions { width:100%; display:flex; justify-content:flex-start; }
+}

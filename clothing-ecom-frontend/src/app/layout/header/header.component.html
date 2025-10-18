@@ -1,0 +1,48 @@
+<header #siteHeader class="eco-briotex-header" [class.transparent]="isTransparentHeader">
+  <div class="container header-inner">
+    <div class="left">
+  <a class="logo" routerLink="/">ECOBRIOTEX</a>
+    </div>
+
+  <!-- center intentionally left empty; categories are shown via hover on the left 'Categories' button -->
+  <div class="center" fxHide.lt-md>
+    <nav class="nav">
+      <div class="nav-item dropdown">
+        <button class="dropdown-toggle nav-link" aria-haspopup="true" aria-expanded="false">Categories</button>
+        <ul class="dropdown-menu">
+          <li *ngIf="!categories || (categories.length === 0)" class="muted">No categories</li>
+          <li *ngFor="let c of categories" (click)="navigateToCategory(c.slug)">{{ c.name }}</li>
+        </ul>
+      </div>
+      <a class="nav-link" routerLink="/about" routerLinkActive="active">About Us</a>
+    </nav>
+  </div>
+
+    <div class="right">
+      <button mat-icon-button routerLink="/cart" aria-label="Cart"><mat-icon>shopping_cart</mat-icon></button>
+
+      <div class="user-menu" *ngIf="currentUser; else guest">
+        <button class="icon-btn nav-link" type="button" (click)="toggleUserMenu = !toggleUserMenu" aria-haspopup="true" aria-expanded="toggleUserMenu">
+          <mat-icon>person</mat-icon>
+        </button>
+        <ul class="user-menu-list" *ngIf="toggleUserMenu">
+          <li (click)="navigateToProfile()">Profile</li>
+          <li (click)="navigateToOrders()">Orders</li>
+          <li (click)="logout()">Logout</li>
+        </ul>
+      </div>
+
+      <ng-template #guest>
+        <div class="guest-menu" >
+          <button class="icon-btn nav-link" type="button" (click)="toggleGuestMenu = !toggleGuestMenu" aria-haspopup="true" [attr.aria-expanded]="toggleGuestMenu">
+            <mat-icon>person</mat-icon>
+          </button>
+          <ul class="guest-menu-list" *ngIf="toggleGuestMenu">
+            <li><button mat-stroked-button color="primary" routerLink="/auth/login">User Login</button></li>
+            <li><button mat-stroked-button color="accent" routerLink="/admin/login">Admin Login</button></li>
+          </ul>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,94 @@
+<!-- src/app/features/products/product-card/product-card.component.html -->
+<mat-card class="product-card" (click)="onCardClick()">
+	<div class="product-image-container">
+		<img mat-card-image 
+				 [src]="getProductImage()" 
+				 [alt]="product.name"
+				 class="product-image">
+
+		<div class="product-badges">
+			<span class="sale-badge" *ngIf="isOnSale()">
+				-{{getDiscountPercentage()}}%
+			</span>
+			<span class="featured-badge" *ngIf="product.is_featured">
+				Featured
+			</span>
+			<span class="out-of-stock-badge" *ngIf="!product.in_stock">
+				Out of Stock
+			</span>
+		</div>
+
+		<div class="product-overlay">
+			<div class="overlay-actions">
+				<button mat-mini-fab color="primary" 
+								class="quick-view-btn"
+								(click)="onQuickView($event)"
+								matTooltip="Quick View">
+					<mat-icon>visibility</mat-icon>
+				</button>
+				<button mat-mini-fab color="accent" 
+								class="wishlist-btn"
+								(click)="$event.preventDefault(); $event.stopPropagation()"
+								matTooltip="Add to Wishlist">
+					<mat-icon>favorite_border</mat-icon>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<mat-card-content>
+		<div class="product-category">
+			<span class="category-tag">{{product.category.name}}</span>
+		</div>
+    
+		<h3 class="product-title">{{product.name}}</h3>
+		<p class="product-brand" *ngIf="product.brand">{{product.brand}}</p>
+    
+		<div class="product-pricing">
+			<span class="current-price">${{getCurrentPrice()}}</span>
+			<span class="original-price" *ngIf="isOnSale()">${{product.price}}</span>
+			<span class="savings" *ngIf="isOnSale()">
+				Save ${{(product.price - getCurrentPrice()).toFixed(2)}}
+			</span>
+		</div>
+
+		<div class="product-rating" *ngIf="product.attributes?.rating">
+			<div class="stars">
+				<mat-icon *ngFor="let star of [1,2,3,4,5]" 
+									[class.filled]="star <= product.attributes.rating">
+					star
+				</mat-icon>
+			</div>
+			<span class="rating-count" *ngIf="product.attributes?.rating_count">
+				({{product.attributes.rating_count}})
+			</span>
+		</div>
+
+		<div class="product-meta">
+			<span class="stock-status" [class.in-stock]="product.in_stock" [class.out-of-stock]="!product.in_stock">
+				<mat-icon>{{product.in_stock ? 'check_circle' : 'cancel'}}</mat-icon>
+				{{product.in_stock ? 'In Stock' : 'Out of Stock'}}
+			</span>
+		</div>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button mat-raised-button color="primary" 
+						class="add-to-cart-btn"
+						(click)="onAddToCart($event)"
+						[disabled]="!product.in_stock || loading">
+			<mat-spinner diameter="16" *ngIf="loading"></mat-spinner>
+			<mat-icon *ngIf="!loading">shopping_cart</mat-icon>
+			<span *ngIf="!loading">
+				{{product.in_stock ? 'Add to Cart' : 'Out of Stock'}}
+			</span>
+		</button>
+    
+		<button mat-icon-button 
+						class="compare-btn"
+						(click)="$event.preventDefault(); $event.stopPropagation()"
+						matTooltip="Compare">
+			<mat-icon>compare_arrows</mat-icon>
+		</button>
+	</mat-card-actions>
+</mat-card>

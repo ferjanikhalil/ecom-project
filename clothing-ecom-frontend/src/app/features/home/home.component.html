@@ -1,0 +1,55 @@
+<!-- Home page body intentionally cleared -->
+<main class="home">
+	<!-- Hero -->
+	<section class="hero">
+		<div class="hero-bg" role="img" aria-label="Featured collection">
+			<img src="/assets/images/home/imag.gpj.png" alt="Featured collection" class="hero-bg__img" loading="lazy" />
+		</div>
+
+		<div class="hero-inner container">
+			<div #heroCopy class="hero-copy" role="region" aria-labelledby="hero-title">
+				<p class="eyebrow">New Arrivals — Ethically Made</p>
+				<h1 id="hero-title">Beautifully Crafted, <span class="accent">Responsibly Made</span></h1>
+				<div class="actions">
+					<a routerLink="/products" class="btn btn-primary">Shop New Arrivals</a>
+					<a routerLink="/about" class="btn btn-ghost">Our Story</a>
+				</div>
+			</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Categories section -->
+	<section class="categories container" aria-label="Categories">
+	<h2 class="section-title">ECOBRIOTEX By Category</h2>
+		<div class="categories-grid">
+		  <a class="cat-card" *ngFor="let cat of categories; trackBy: trackByCategory" [routerLink]="['/products']" [queryParams]="{ category: cat.slug }">
+			<img [src]="getImageUrl(cat?.image, cat?.slug)" [alt]="cat?.name || 'Category'" loading="lazy" (error)="onImgError($event, cat)" />
+			<div class="cat-label">{{ cat?.name }}</div>
+		  </a>
+		</div>
+	</section>
+
+	<!-- Picks For You -->
+	<section class="picks container" aria-label="Picks For You">
+		<h2 class="section-title">Picks For You</h2>
+				<div class="picks-row">
+					<ng-container *ngIf="!picksLoading; else picksSkeleton">
+						<div class="pick" *ngFor="let p of featuredProducts; trackBy: trackByProduct">
+							<app-product-card [product]="p" (quickView)="null"></app-product-card>
+						</div>
+					</ng-container>
+					<ng-template #picksSkeleton>
+						<div class="pick" *ngFor="let n of [1,2,3,4,5,6]">
+							<div class="product-skeleton">
+								<div class="s-img"></div>
+								<div class="s-body">
+									<div class="s-line short"></div>
+									<div class="s-line"></div>
+									<div class="s-line small"></div>
+								</div>
+							</div>
+						</div>
+					</ng-template>
+				</div>
+	</section>

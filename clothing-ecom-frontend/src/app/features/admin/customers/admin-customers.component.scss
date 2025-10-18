@@ -1,0 +1,11 @@
+.customers {
+	padding: 1.5rem;
+	.header-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:0.75rem;
+		h2 { margin:0; }
+		.controls { display:flex; gap:0.5rem; align-items:center; input { padding:0.4rem 0.5rem; min-width:200px; } button { padding:0.4rem 0.6rem; } }
+	}
+	.diagnostics { margin-bottom:0.5rem; small { display:inline-block; margin-right:1rem; code { background:#f4f4f4; padding:0.1rem 0.3rem; border-radius:3px; } .bad { color:#c00; } } }
+	.message { padding:0.5rem 0.75rem; border-radius:4px; margin-bottom:0.5rem; &.error { background:#ffecec; color:#900; } &.success { background:#e6ffed; color:#086; } }
+	.loading { padding:1rem 0; }
+	.customers-table { width:100%; border-collapse:collapse; thead { background:#fafafa; } th, td { text-align:left; padding:0.5rem 0.6rem; border-bottom:1px solid #eee; } .actions { display:flex; gap:0.4rem; } .btn { padding:0.28rem 0.6rem; border:1px solid #ccc; background:#fff; cursor:pointer; border-radius:3px; } .btn.danger { border-color:#e0a0a0; background:#fff6f6; color:#a00; } .empty { text-align:center; padding:1rem; color:#666; } }
+}

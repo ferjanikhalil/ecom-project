@@ -1,0 +1,42 @@
+<div class="products admin-panel">
+  <div class="toolbar">
+    <h3>Products</h3>
+    <div>
+      <button class="btn primary" (click)="router.navigate(['/admin/products/create'])">+ Add Product</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div *ngIf="errorMessage" class="error-banner">Error: {{ errorMessage }}</div>
+    <table *ngIf="!loading && products && products.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Category</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td class="name-cell">
+            <div class="thumb" *ngIf="p.images && p.images.length">
+              <img [src]="imageMap[p.id] ? imageMap[p.id] : imageUrl(p.images && p.images.length ? p.images[0] : null)" alt="{{p.name}}" onerror="this.style.display='none'"/>
+            </div>
+            {{ p.name }}
+          </td>
+          <td>{{ p.price | currency }}</td>
+          <td>{{ p.stock_quantity }}</td>
+          <td>{{ p.category.name }}</td>
+          <td>
+            <button (click)="edit(p)">Edit</button>
+            <button (click)="delete(p)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="loading">Loading...</div>
+    <div *ngIf="!loading && (!products || products.length === 0) && !errorMessage">No products found.</div>
+  </div>
+</div>

@@ -1,0 +1,125 @@
+/* Product card image/layout styles - keep styles minimal and component-scoped.
+	 The product list already defines some grid/card rules; these styles ensure
+	 each product image is constrained to a sensible box (so extremely tall
+	 source images don't blow out the layout) while preserving aspect ratio.
+*/
+
+.product-card {
+	display: block;
+	height: 100%;
+	background: transparent;
+	box-shadow: none;
+	border-radius: 6px;
+}
+
+.product-image-container {
+	position: relative;
+	width: 100%;
+	/* Provide a consistent framed aspect ratio similar to the reference images.
+		 Use a CSS variable so it's easy to tune: default is 4/5 (width/height ratio)
+		 which matches tall product photography. */
+	--product-aspect: 4 / 5; /* width / height --> 0.8 (tall) */
+	aspect-ratio: var(--product-aspect);
+	height: auto;
+	max-height: 720px;
+	overflow: hidden;
+	background: #fff; /* white image background like many retail sites */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.product-image-container img.product-image {
+	/* Fill the framed area and crop consistently like retail galleries */
+	width: 100%;
+	height: 100%;
+	object-fit: cover; /* crop and center to match reference framing */
+	object-position: center center;
+	display: block;
+}
+
+/* Keep overlay/button badges positioned inside the image box */
+.product-image-container .product-badges {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	gap: 8px;
+	z-index: 10;
+}
+
+/* Hide the 'Out of Stock' overlay badge on images per design request.
+	 Keep stock status visible elsewhere in the card content. */
+.product-image-container .out-of-stock-badge {
+	display: none !important;
+}
+
+.product-image-container .product-overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+	padding: 8px;
+	pointer-events: none; /* allow clicks to pass to card unless on buttons */
+}
+
+.product-image-container .overlay-actions button {
+	pointer-events: auto; /* re-enable for interactive controls */
+}
+
+/* Responsive tweaks: slightly reduce image height on smaller screens */
+@media (max-width: 900px) {
+	.product-image-container { height: 300px; }
+}
+
+@media (max-width: 680px) {
+	.product-image-container { height: 220px; }
+}
+
+/* Typography and layout inside the card */
+.product-card .mat-card-content {
+	padding: 12px 6px;
+}
+
+.product-title {
+	font-weight: 600;
+	font-size: 15px;
+	margin: 8px 0 6px;
+}
+
+.product-pricing {
+	display: block;
+	margin-top: 6px;
+}
+
+.current-price {
+	font-weight: 700;
+	font-size: 16px;
+	display: block;
+	margin-bottom: 6px;
+}
+
+.product-category {
+	color: #6b6b6b;
+	font-size: 13px;
+	margin-bottom: 6px;
+}
+
+/* Style the add-to-cart button to be smaller and pill-shaped like the reference */
+.product-card .mat-card-actions {
+	padding: 10px 6px 16px;
+}
+
+.add-to-cart-btn.mat-raised-button {
+	border-radius: 20px;
+	padding: 6px 12px;
+	font-weight: 600;
+}
+
+/* Remove heavy card shadow and keep subtle separation */
+.product-card .mat-card {
+	box-shadow: 0 1px 6px rgba(16,24,40,0.04);
+	border-radius: 8px;
+}
+

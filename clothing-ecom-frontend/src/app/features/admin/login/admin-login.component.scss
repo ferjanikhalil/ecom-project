@@ -1,0 +1,16 @@
+.admin-login-shell{min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#0f172a 0%,#0b1220 100%)}
+.card{background:#fff;padding:2.25rem;border-radius:12px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(2,6,23,0.5);text-align:center}
+.top-actions{display:flex;justify-content:flex-start;margin-bottom:0.75rem}
+.top-actions .back{color:#111827;text-decoration:none;font-weight:600;padding:0.25rem 0.5rem;border-radius:6px;border:1px solid transparent}
+.top-actions .back:hover{background:#f3f4f6}
+.card h3{margin:0 0 0.25rem 0}
+.card .subtitle{color:#6b7280;margin-bottom:1rem}
+.field{margin-bottom:1rem;text-align:left}
+label{display:block;font-weight:600;margin-bottom:0.25rem}
+input{width:100%;padding:0.6rem;border:1px solid #e5e7eb;border-radius:8px}
+input.invalid{border-color:#ef4444}
+.error{color:#ef4444;margin:0.5rem 0}
+button.primary{width:100%;padding:0.6rem;background:#111827;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+button.primary:disabled{opacity:0.6}
+.help{margin-top:1rem;color:#6b7280}
+@media (max-width:420px){.card{padding:1rem;border-radius:8px}}

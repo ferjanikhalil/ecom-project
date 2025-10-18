@@ -1,0 +1,91 @@
+<div class="product-form">
+  <h2>{{ isEdit ? 'Edit' : 'Create' }} Product</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label>Name</label>
+      <input formControlName="name" />
+    </div>
+    <div>
+      <label>Description</label>
+      <textarea formControlName="description"></textarea>
+    </div>
+    <div>
+      <label>Price</label>
+      <input type="number" formControlName="price" />
+    </div>
+    <div>
+      <label>Stock</label>
+      <input type="number" formControlName="stock_quantity" />
+    </div>
+    <div>
+      <label>Category</label>
+      <select formControlName="category_id">
+        <option [ngValue]="null">Select</option>
+        <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+      </select>
+      <div class="field-error" *ngIf="form.get('category_id')?.invalid && form.get('category_id')?.touched">Please select a category.</div>
+    </div>
+    <div class="row image-row">
+      <div>
+        <label class="visually-hidden">Image</label>
+      </div>
+      <div class="preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="preview" />
+      </div>
+    </div>
+
+    <div class="colors-section" formArrayName="colors">
+      <h3>Colors & Images</h3>
+      <div class="palette-row">
+        <label>Pick a color</label>
+        <div class="swatch-palette">
+          <button type="button" class="swatch" *ngFor="let p of colorPalette" [title]="p.name" (click)="onPickPaletteColor(p)">
+            <span class="swatch-dot" [style.background]="p.hex"></span>
+          </button>
+          <button type="button" class="swatch custom" title="Custom" (click)="openCustomColorPicker()">+</button>
+        </div>
+      </div>
+
+      <div class="colors-list">
+        <div class="color-item" *ngFor="let c of colors.controls; let i = index" [formGroupName]="i">
+          <div class="color-meta">
+            <label>Color</label>
+            <div class="color-field">
+              <div *ngIf="c.value.hex; else named">
+                <div class="swatch-dot large" [style.background]="c.value.hex"></div>
+                <div class="color-name">{{ c.value.name || 'Custom' }}</div>
+              </div>
+              <ng-template #named>
+                <input formControlName="name" placeholder="e.g. Red, Navy" />
+              </ng-template>
+            </div>
+          </div>
+          <div class="color-upload">
+            <label>Image</label>
+            <input #fileInput type="file" (change)="onColorFileChange($event, i)" />
+            <div class="thumb" *ngIf="colorPreviews[i]"><img [src]="colorPreviews[i]" alt="color preview" /></div>
+          </div>
+          <div class="color-actions">
+            <button type="button" (click)="removeColor(i)">Remove</button>
+          </div>
+        </div>
+      </div>
+      <!-- Add color button removed as requested -->
+    </div>
+
+    <div class="sizes-section">
+      <h3>Sizes</h3>
+      <div class="sizes-input">
+        <input #sizeInput placeholder="Add size (e.g. S, M, L)" />
+        <button type="button" (click)="addSizeFromInput(sizeInput.value); sizeInput.value=''">Add</button>
+      </div>
+      <div class="sizes-list">
+        <div class="size-chip" *ngFor="let s of sizes.controls; let i = index">
+          {{ s.value }}
+          <button type="button" (click)="removeSize(i)">✕</button>
+        </div>
+      </div>
+    </div>
+  <button type="submit" [disabled]="loading">{{ loading ? 'Saving...' : (isEdit ? 'Update' : 'Create') }}</button>
+  </form>
+</div>

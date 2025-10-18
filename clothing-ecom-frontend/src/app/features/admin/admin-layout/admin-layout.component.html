@@ -1,0 +1,30 @@
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand">Admin</div>
+    <nav>
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
+      <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+      <a routerLink="/admin/categories" routerLinkActive="active">Categories</a>
+      <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+  <a routerLink="/admin/customers" routerLinkActive="active">Customers</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="title">Admin Dashboard</div>
+      <div class="spacer"></div>
+      <div class="actions">
+        <ng-container *ngIf="(auth.currentUser$ | async) as user; else showLogin">
+          <span class="user">Hi, {{ user?.name || user?.email }}</span>
+          <button class="logout" (click)="logout()">Logout</button>
+        </ng-container>
+        <ng-template #showLogin>
+          <a routerLink="/admin/login" class="login-link">Login</a>
+        </ng-template>
+      </div>
+    </header>
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+</div>

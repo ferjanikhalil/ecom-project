@@ -1,0 +1,30 @@
+<div class="orders">
+  <h2>Order Management</h2>
+  <table *ngIf="!loading">
+    <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td>{{ o.order_number || o.id }}</td>
+        <td>
+          {{ o.billing_address?.first_name || o.billing_first_name || o.user?.name || o.user?.email || '—' }}
+          {{ o.billing_address?.last_name || o.billing_last_name ? (' ' + (o.billing_address?.last_name || o.billing_last_name)) : '' }}
+        </td>
+        <td>{{ o.total_amount | currency }}</td>
+        <td>
+          <select (change)="changeStatus(o, $any($event.target).value)">
+            <option *ngFor="let s of statuses" [value]="s" [selected]="s===o.status">{{ s }}</option>
+          </select>
+        </td>
+        <td>
+          <button (click)="view(o)">View</button>
+          <button (click)="delete(o)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error" style="color:crimson; padding:12px;">
+    <p><strong>Note:</strong> {{ error }}</p>
+    <button (click)="load()">Retry</button>
+  </div>
+</div>

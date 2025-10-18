@@ -1,0 +1,24 @@
+:host { display:block; }
+
+.size-guide { padding: 24px 0; }
+.page-title { text-align:center; margin-bottom: 18px; font-size:28px; }
+
+.sg-grid { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items:start; }
+
+.sg-sidebar { padding-top: 8px; }
+.tabs { display:flex; gap:12px; margin-bottom: 16px; }
+.tab { background:transparent; border:none; padding:8px 10px; cursor:pointer; font-weight:700; }
+.tab.active { border-bottom:3px solid #111; }
+
+.sg-list { list-style:none; padding:0; margin:0; }
+.sg-list li { padding:10px 8px; color:#666; cursor:pointer; }
+.sg-list li.active { color:#111; font-weight:700; }
+
+.sg-content { padding-top: 4px; }
+.table-wrap { overflow:auto; border:1px solid #ececec; background:#fff; }
+.size-table { border-collapse:collapse; width:100%; min-width:900px; }
+.size-table th, .size-table td { padding:16px; border-bottom:1px solid #eee; text-align:left; }
+.size-table thead th { background:#f6f6f6; }
+
+h3 { margin-top:20px; }
+.muted { color:#666; margin-left:4px; }

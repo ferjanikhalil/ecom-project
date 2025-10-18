@@ -1,0 +1,88 @@
+:host {
+	display: block;
+}
+
+.checkout-page.container {
+	padding: 40px 16px;
+	background: #f6f9fb;
+}
+
+.checkout-card {
+	max-width: 1100px;
+	margin: 0 auto;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+	padding: 28px;
+}
+
+.checkout-header {
+	display: flex;
+	gap: 18px;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.checkout-header .status-icon {
+	background: #e8f5e9;
+	color: #2e7d32;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+}
+
+.checkout-header h1 {
+	margin: 0 0 4px 0;
+	font-size: 1.4rem;
+}
+
+.checkout-header .lead {
+	margin: 0;
+	color: #58616a;
+}
+
+.order-meta { display:flex; gap:12px; color:#7a8692; font-size:0.95rem; margin-top:8px }
+
+.invoice {
+	display: grid;
+	grid-template-columns: 1fr 360px;
+	gap: 22px;
+}
+
+.invoice-left { padding-right: 6px }
+
+.addresses { display:flex; gap:18px; margin-bottom:18px }
+.address-block { background:#fbfdff; padding:12px; border-radius:8px; flex:1 }
+.address-block h4 { margin:0 0 8px 0 }
+
+.items-title { margin: 8px 0 12px }
+.items { background:#fff; border-radius:8px; padding:8px }
+.item { display:flex; gap:12px; align-items:center; padding:12px; border-bottom:1px solid #f1f4f6 }
+.item:last-child { border-bottom:0 }
+.item-left img { width:64px; height:64px; object-fit:cover; border-radius:6px }
+.item-main { flex:1 }
+.item-name { font-weight:600 }
+.item-meta { color:#8a95a1; font-size:0.9rem }
+.item-price { font-weight:700; color:#16325c }
+
+.invoice-right .invoice-card { background:#fafbfd; padding:16px; border-radius:10px }
+.invoice-right h4 { margin-top:0 }
+.invoice-right .row { display:flex; justify-content:space-between; padding:8px 0; color:#344054 }
+.invoice-right .row.total { font-weight:800; font-size:1.05rem; color:#0b3b6f }
+.status-row { margin-top:12px; color:#556070; font-size:0.95rem }
+
+.actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap }
+.btn { padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:700 }
+.btn-primary { background:#0b61d6; color:#fff; border:none }
+.btn-outline { background:transparent; border:1px solid #0b61d6; color:#0b61d6 }
+.btn:not(.btn-primary):not(.btn-outline) { background:transparent; color:#556070 }
+
+@media (max-width: 900px) {
+	.invoice { grid-template-columns: 1fr; }
+	.invoice-right { order: 2 }
+}
+

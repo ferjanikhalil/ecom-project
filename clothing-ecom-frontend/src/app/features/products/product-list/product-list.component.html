@@ -1,0 +1,44 @@
+<!-- Product list: 4 items per row on large screens, responsive down to 1 on small -->
+<div class="product-list-container">
+	<div class="container">
+			<div class="page-header">
+				<div class="header-left">
+					<h1>Products</h1>
+					<p class="subtitle">Explore our curated selection of quality items.</p>
+				</div>
+				<div class="header-right">
+					<div class="results-count" *ngIf="totalItems">Showing {{ totalItems }} items</div>
+				</div>
+			</div>
+
+		<div class="products-section">
+			<div *ngIf="loading" class="loading-container">
+				<mat-spinner diameter="48"></mat-spinner>
+			</div>
+
+			<div *ngIf="!loading && products.length === 0" class="no-results">
+				<h3>No products found</h3>
+			</div>
+
+			<div *ngIf="!loading && products.length > 0" class="products-container">
+				<div class="products-grid">
+					<!-- Each product-item is laid out by CSS grid to guarantee 4-per-row on desktop -->
+					<div *ngFor="let product of products; trackBy: trackByProduct" class="product-item">
+						<app-product-card [product]="product" (quickView)="onQuickView($event)"></app-product-card>
+					</div>
+				</div>
+
+				<div class="pagination-container" *ngIf="totalItems > pageSize">
+					<mat-paginator 
+						[length]="totalItems"
+						[pageSize]="pageSize"
+						[pageSizeOptions]="[12, 24, 36, 48]"
+						[pageIndex]="currentPage - 1"
+						(page)="onPageChange($event)"
+						showFirstLastButtons>
+					</mat-paginator>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,14 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 0; /* keep base padding 0; header overlap handled by individual pages (hero uses negative margin) */
+}
+
+.app-container.with-header .main-content {
+  padding-top: 0; // removed to allow full-bleed hero under header; adjust if other pages need spacing
+}

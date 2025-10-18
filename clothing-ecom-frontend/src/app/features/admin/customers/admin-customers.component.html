@@ -1,0 +1,38 @@
+<div class="customers">
+  <div class="header-row">
+    <h2>Customers</h2>
+  </div>
+
+  <!-- diagnostics removed from UI -->
+
+  <div *ngIf="message" class="message" [class.error]="message.type==='error'" [class.success]="message.type==='success'">{{message.text}}</div>
+
+  <div *ngIf="loading" class="loading">Loading customers...</div>
+
+  <table *ngIf="!loading" class="customers-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Created</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of filtered">
+        <td>{{c.name || '-'}}</td>
+        <td>{{c.email || '-'}}</td>
+        <td>{{c.phone || c.mobile || '-'}}</td>
+        <td>{{c.created_at | date:'short'}}</td>
+        <td class="actions">
+          <button class="btn" (click)="viewCustomer(c)">View</button>
+          <button class="btn danger" (click)="deleteCustomer(c)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="!filtered.length">
+        <td colspan="5" class="empty">No customers found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,525 @@
+// src/styles.scss
+@import '@angular/material/theming';
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+// Global Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// Body and HTML
+html, body {
+  height: 100%;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  background-color: #fafafa;
+}
+
+// Global Layout Classes
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+// Loading Components
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// Utility Classes
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 8px !important; }
+.mb-2 { margin-bottom: 16px !important; }
+.mb-3 { margin-bottom: 24px !important; }
+.mb-4 { margin-bottom: 32px !important; }
+.mb-5 { margin-bottom: 40px !important; }
+
+.mt-0 { margin-top: 0 !important; }
+.mt-1 { margin-top: 8px !important; }
+.mt-2 { margin-top: 16px !important; }
+.mt-3 { margin-top: 24px !important; }
+.mt-4 { margin-top: 32px !important; }
+.mt-5 { margin-top: 40px !important; }
+
+.p-0 { padding: 0 !important; }
+.p-1 { padding: 8px !important; }
+.p-2 { padding: 16px !important; }
+.p-3 { padding: 24px !important; }
+.p-4 { padding: 32px !important; }
+.p-5 { padding: 40px !important; }
+
+// Material Design Overrides
+.mat-mdc-card {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  
+  &:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+  }
+}
+
+.mat-mdc-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+}
+
+.mat-mdc-raised-button {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.mat-mdc-form-field {
+  .mdc-text-field--outlined {
+    border-radius: 8px !important;
+  }
+  
+  .mat-mdc-form-field-error {
+    font-size: 12px;
+  }
+}
+
+.mat-mdc-snack-bar-container {
+  border-radius: 8px !important;
+  
+  .mat-mdc-simple-snack-bar {
+    border-radius: 8px !important;
+  }
+}
+
+// Custom Button Styles
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+  }
+  
+  &:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background-color: #545b62;
+    transform: translateY(-1px);
+  }
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #007bff;
+  border: 2px solid #007bff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background-color: #007bff;
+    color: white;
+    transform: translateY(-1px);
+  }
+}
+
+// Animation Classes
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Scrollbar Styling
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+  
+  &:hover {
+    background: #a1a1a1;
+  }
+}
+
+// Badge Styles
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+  
+  &.badge-primary {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  &.badge-success {
+    background-color: #28a745;
+    color: white;
+  }
+  
+  &.badge-warning {
+    background-color: #ffc107;
+    color: #212529;
+  }
+  
+  &.badge-danger {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  &.badge-secondary {
+    background-color: #6c757d;
+    color: white;
+  }
+}
+
+// Alert Styles
+.alert {
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  
+  &.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+  }
+  
+  &.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+  }
+  
+  &.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+  }
+  
+  &.alert-info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+  }
+}
+
+// Responsive Helpers
+.d-none {
+  display: none !important;
+}
+
+.d-block {
+  display: block !important;
+}
+
+.d-flex {
+  display: flex !important;
+}
+
+@media (max-width: 576px) {
+  .d-sm-none {
+    display: none !important;
+  }
+  
+  .d-sm-block {
+    display: block !important;
+  }
+  
+  .container {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .d-md-none {
+    display: none !important;
+  }
+  
+  .d-md-block {
+    display: block !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .d-lg-none {
+    display: none !important;
+  }
+  
+  .d-lg-block {
+    display: block !important;
+  }
+}
+
+// Print Styles
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+// Focus Styles
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+// Selection Styles
+::selection {
+  background-color: #007bff;
+  color: white;
+}
+
+::-moz-selection {
+  background-color: #007bff;
+  color: white;
+
+}
+.center-actions {
+  justify-content: center; // replaces align="center"
+}
+
+/* Register component specific styles - simplified for current template */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  padding: 28px 16px;
+}
+
+.auth-card {
+  max-width: 720px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.auth-grid {
+  display: block; /* single-column layout */
+}
+
+.auth-form {
+  background: #fff;
+  padding: 28px;
+  display: block;
+}
+
+.auth-header {
+  margin-bottom: 8px;
+}
+
+.register-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  .full-width {
+    width: 100%;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .optional-row.two-col {
+    align-items: start;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-form {
+    padding: 20px;
+  }
+
+  .register-form .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* small spacing for footer links inside the auth card */
+.auth-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Visual polish for signup page */
+.auth-container {
+  /* soft tinted background: pale blue wash plus decorative accents */
+  background-color: #f4f8ff; /* pale blue base */
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(99,102,241,0.06) 0%, transparent 20%),
+    radial-gradient(circle at 90% 90%, rgba(0,198,255,0.04) 0%, transparent 18%),
+    linear-gradient(180deg, rgba(244,248,255,0.9) 0%, rgba(255,255,255,0.95) 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.auth-card {
+  box-shadow: 0 10px 30px rgba(16,24,40,0.08), 0 2px 6px rgba(16,24,40,0.04);
+  border-radius: 14px;
+  overflow: visible;
+  position: relative;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: -18px;
+  height: 8px;
+  background: linear-gradient(90deg, #6c63ff, #00c6ff);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.auth-header mat-card-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.auth-header mat-card-subtitle {
+  color: rgba(17,24,39,0.6);
+  font-size: 13px;
+}
+
+.mat-mdc-form-field .mdc-text-field--outlined {
+  border-radius: 10px;
+}
+
+.register-form .mat-mdc-form-field {
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.register-form .mat-mdc-form-field:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(99,102,241,0.08);
+}
+
+.actions button[mat-raised-button] {
+  background: linear-gradient(90deg, #6c63ff 0%, #00c6ff 100%);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.actions button[mat-raised-button]:hover {
+  transform: translateY(-2px);
+}
+
+.terms {
+  color: rgba(17,24,39,0.8);
+  font-size: 13px;
+}
+
+.auth-footer button[mat-button] {
+  color: #6c63ff;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .auth-card::before { top: -12px; height: 6px; }
+  .auth-header mat-card-title { font-size: 18px; }
+}

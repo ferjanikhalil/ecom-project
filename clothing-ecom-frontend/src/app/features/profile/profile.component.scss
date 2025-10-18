@@ -1,0 +1,43 @@
+.wf-profile {
+	.wf-hero {
+		display:flex;
+		align-items:center;
+		justify-content:space-between;
+		padding:28px 0;
+		margin-bottom:22px;
+		background: linear-gradient(90deg, rgba(0,0,0,0.04), transparent);
+		border-radius: 12px;
+		padding: 18px 20px;
+
+		.wf-hero-inner{ display:flex; width:100%; justify-content:space-between; align-items:center; gap:16px; }
+
+		.wf-user{
+			display:flex; gap:16px; align-items:center;
+			.avatar{ width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#1a7f4e,#2e8bba); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:28px; box-shadow:0 8px 20px rgba(30,40,60,0.08); }
+			.meta h2{ margin:0; font-size:1.4rem; }
+			.muted{ color:#6b7176; font-size:0.95rem; }
+		}
+
+		.wf-actions{ button{ margin-left:10px; } }
+	}
+
+	.wf-stats-grid{
+		display:grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap:18px;
+
+		.card{ background:#fff; padding:20px; border-radius:12px; box-shadow:0 12px 30px rgba(10,20,40,0.06); }
+
+		.stats{ text-align:center;
+			.label{ color:#8a9398; }
+			.value{ font-size:1.6rem; font-weight:700; margin-top:6px; }
+		}
+
+		.quick{ h4{ margin:0 0 8px 0; } ul{ margin:0; padding-left:18px; } }
+
+		.orders-card { .order-link { cursor:pointer; padding:8px 0; display:block; border-radius:6px; &:hover{ background:rgba(0,0,0,0.03); } } .actions{ margin-top:12px; } }
+	}
+
+	@media (max-width: 992px) { .wf-stats-grid{ grid-template-columns: repeat(2, 1fr); } }
+	@media (max-width: 600px) { .wf-stats-grid{ grid-template-columns: 1fr; } .wf-hero .wf-hero-inner{ flex-direction:column; align-items:flex-start; gap:12px; } }
+}

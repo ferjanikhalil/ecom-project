@@ -1,0 +1,7 @@
+.dashboard { padding: 2rem; }
+.header-row{display:flex;justify-content:space-between;align-items:center}
+.stats { display: flex; gap: 1rem; margin-top:1rem }
+.card { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #eee; padding: 1rem; min-width: 150px; text-align: center; font-weight: bold; display:flex;flex-direction:column;justify-content:center;align-items:center }
+.card .value{font-size:1.6rem;color:#2c3e50}
+.card .label{font-size:.9rem;color:#7f8c8d}
+a.card{ text-decoration:none; color:inherit }

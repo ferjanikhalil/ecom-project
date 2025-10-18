@@ -1,0 +1,25 @@
+<div class="dashboard">
+  <div class="header-row">
+    <h2>Admin Dashboard</h2>
+  </div>
+
+  <div *ngIf="loading">Loading dashboard...</div>
+  <div class="stats" *ngIf="!loading">
+    <a class="card" routerLink="/admin/products">
+      <div class="value">{{ stats.products }}</div>
+      <div class="label">Total Products</div>
+    </a>
+    <a class="card" routerLink="/admin/orders">
+      <div class="value">{{ stats.orders }}</div>
+      <div class="label">Total Orders</div>
+    </a>
+    <a class="card" routerLink="/admin/customers">
+      <div class="value">{{ stats.customers }}</div>
+      <div class="label">Total Customers</div>
+    </a>
+    <div class="card">
+      <div class="value">{{ stats.revenue | currency }}</div>
+      <div class="label">Revenue</div>
+    </div>
+  </div>
+</div>

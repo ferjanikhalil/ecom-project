@@ -1,0 +1,24 @@
+<div class="orders-page container">
+  <div class="orders-inner">
+    <header class="orders-header">
+      <h2 class="orders-title">Order History</h2>
+    </header>
+
+    <main class="orders-content" role="main">
+      <div *ngIf="loading" class="loading-container"><mat-spinner></mat-spinner></div>
+      <div *ngIf="!loading && orders.length === 0" class="empty">You have no orders yet — place your first order from the shop.</div>
+
+      <section *ngIf="orders.length > 0" class="orders-list" aria-live="polite">
+        <div *ngFor="let order of orders; trackBy: trackByOrder" class="order-item-simple">
+          <div class="order-meta-simple">
+            <div class="order-number">{{ order.order_number || ('#' + order.id) }}</div>
+            <div class="order-ref">Ref: {{ order.id }}</div>
+          </div>
+          <div class="order-actions-simple">
+            <button mat-stroked-button color="primary" (click)="view(order)">See details</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>

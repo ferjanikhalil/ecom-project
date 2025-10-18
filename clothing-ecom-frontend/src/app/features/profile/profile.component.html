@@ -1,0 +1,35 @@
+<div class="wf-profile container">
+	<section class="wf-hero">
+		<div class="wf-hero-inner">
+			<div class="wf-user">
+				<div class="avatar">{{ user?.name?.charAt(0) }}</div>
+				<div class="meta">
+					<h2>Welcome back, {{ user?.name }}</h2>
+					<div class="muted">Manage orders, addresses, and account settings.</div>
+				</div>
+			</div>
+			<div class="wf-actions">
+				<button mat-stroked-button color="primary" routerLink="/profile/edit">Edit Profile</button>
+				<button mat-stroked-button color="warn" (click)="logout()">Logout</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="wf-stats-grid">
+			<div class="card stats">
+				<div class="label">Orders</div>
+				<div class="value">{{ orders.length || 0 }}</div>
+			</div>
+		<div class="card quick orders-card">
+			<h4>Recent Orders</h4>
+			<div *ngIf="loadingOrders">Loading...</div>
+			<ul *ngIf="orders?.length">
+				<li *ngFor="let o of orders | slice:0:5" (click)="viewOrder(o)" class="order-link">Order #{{o.id}} — {{o.total_amount | currency}}</li>
+			</ul>
+			<div *ngIf="!orders?.length && !loadingOrders">No orders yet.</div>
+			<div class="actions">
+				<button mat-stroked-button color="primary" routerLink="/orders">View All Orders</button>
+			</div>
+		</div>
+	</section>
+</div>

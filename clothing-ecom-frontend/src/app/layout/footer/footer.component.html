@@ -1,0 +1,34 @@
+<footer class="eco-briotex-footer" role="contentinfo">
+  <div class="container footer-inner simple-footer">
+
+    <div class="brand-block">
+      <div class="brand">ECOBRIOTEX</div>
+      <p class="tagline">Beautifully Crafted, Responsibly Made</p>
+      <div class="social">
+        <button type="button" class="social-btn" aria-label="Instagram" (click)="openExternalLink('https://instagram.com')">IG</button>
+        <button type="button" class="social-btn" aria-label="Facebook" (click)="openExternalLink('https://facebook.com')">FB</button>
+        <button type="button" class="social-btn" aria-label="Twitter" (click)="openExternalLink('https://twitter.com')">TW</button>
+      </div>
+    </div>
+
+    <div class="explore-block">
+      <h4>Explore</h4>
+      <ul>
+        <li><a (click)="navigateTo('/')">Home</a></li>
+        <li><a (click)="navigateTo('/products')">Products</a></li>
+        <li><a (click)="navigateTo('/about')">About Us</a></li>
+        <li><a (click)="navigateTo('/contact')">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="support-block">
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a (click)="navigateTo('/size-guide')">Size Guide</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-copyright">&copy; {{ currentYear }} ECOBRIOTEX</div>
+
+  </div>
+</footer>

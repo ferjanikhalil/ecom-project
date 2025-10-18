@@ -1,0 +1,99 @@
+<div class="product-detail" *ngIf="product; else loadingTemplate">
+	<div class="container">
+		<div class="detail-actions">
+			<button class="btn-back" (click)="goBack()" aria-label="Go back">← Back</button>
+		</div>
+
+		<div class="detail-grid">
+			<aside class="left-column">
+				<div class="image-stage">
+					<div class="main-image" role="img" [attr.aria-label]="product.name">
+						<img [src]="getCurrentProductImage(selectedImageIndex)" [alt]="product.name" />
+						<div class="product-badges">
+							<span class="sale-badge" *ngIf="isOnSale()">-{{ getDiscountPercentage() }}%</span>
+						</div>
+					</div>
+
+								<!-- Thumbnails removed as requested -->
+				</div>
+			</aside>
+
+			<section class="right-column">
+				<header class="product-top">
+					<h1 class="product-title">{{ product.name }}</h1>
+					<div class="meta-line">
+						<div class="brand" *ngIf="product.brand">{{ product.brand }}</div>
+					</div>
+				</header>
+
+				<div class="pricing-row">
+					<div class="price">
+						<div class="current">${{ getCurrentPrice() | number:'1.2-2' }}</div>
+						<div class="original" *ngIf="isOnSale()">${{ product.price | number:'1.2-2' }}</div>
+						<div class="save" *ngIf="isOnSale()">Save ${{ (product.price - getCurrentPrice()) | number:'1.2-2' }}</div>
+					</div>
+				</div>
+
+				<p class="description" *ngIf="product.description">{{ product.description }}</p>
+
+				<div class="options">
+					<div class="option" *ngIf="product.sizes?.length">
+						<label class="label">Size</label>
+						<mat-radio-group class="size-options" [(ngModel)]="selectedSize">
+							<mat-radio-button *ngFor="let s of product.sizes" [value]="s">{{ s }}</mat-radio-button>
+						</mat-radio-group>
+					</div>
+
+					<div class="option" *ngIf="(colorIterable?.length)">
+						<label class="label">Color</label>
+						<div class="swatches">
+							<button type="button" *ngFor="let c of colorIterable; let i = index" class="swatch" [class.selected]="getColorName(c) === selectedColor" (click)="onColorSelect(getColorName(c), i)" (mouseenter)="onColorHover(getColorImage(c,i), i)" (mouseleave)="onColorHover(null, i)" [title]="getColorName(c)">
+								<ng-container *ngIf="getColorHex(c); else imageThumb">
+									<span class="color-dot" [style.background]="getColorHex(c)"></span>
+								</ng-container>
+								<ng-template #imageThumb>
+									<img *ngIf="getColorImage(c,i)" class="color-thumb" [src]="getColorImage(c,i)" [alt]="getColorName(c)" />
+								</ng-template>
+							</button>
+						</div>
+					</div>
+
+					<div class="option quantity">
+						<label class="label">Quantity</label>
+						<div class="qty-control">
+							<button mat-icon-button (click)="decrementQuantity()" aria-label="Decrease quantity">-</button>
+							<div class="qty">{{ quantity }}</div>
+							<button mat-icon-button (click)="incrementQuantity()" aria-label="Increase quantity">+</button>
+						</div>
+						<div class="stock" [class.out]="!product.in_stock">{{ product.in_stock ? 'In Stock' : 'Out of Stock' }}</div>
+					</div>
+
+					<div class="cta">
+						<button mat-raised-button color="primary" class="add-to-cart" (click)="onAddToCart()" [disabled]="!product.in_stock || addingToCart">{{ product.in_stock ? 'Add to cart' : 'Out of stock' }}</button>
+					</div>
+				</div>
+
+				<div class="product-extra">
+					<div class="meta-item" *ngIf="product.category">Category: {{ product.category?.name }}</div>
+					<div class="meta-item" *ngIf="product.attributes?.rating">Rating: {{ product.attributes.rating }}</div>
+				</div>
+
+				<div class="related">
+					<h3>Related products</h3>
+					<div class="related-list">
+						<!-- Placeholder: simple horizontal list; consider fetching related products by category on next iteration -->
+						<ng-container *ngIf="product && product.category">
+							<div class="related-placeholder">More from {{ product.category?.name }}</div>
+						</ng-container>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+</div>
+
+<ng-template #loadingTemplate>
+	<div class="loading-container">
+		<mat-spinner diameter="48"></mat-spinner>
+	</div>
+</ng-template>

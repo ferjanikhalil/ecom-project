@@ -1,0 +1,15 @@
+<div class="categories">
+  <h2>Category Management</h2>
+  <button (click)="onAdd()">Add Category</button>
+  <table *ngIf="!loading">
+    <thead><tr><th>Name</th><th>Slug</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let c of categories">
+        <td>{{ c.name }}</td>
+        <td>{{ c.slug }}</td>
+        <td><button (click)="delete(c)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="loading">Loading...</div>
+</div>

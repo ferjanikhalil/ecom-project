@@ -1,0 +1,171 @@
+:host { display:block; }
+.eco-briotex-header {
+  --site-header-height: 72px;
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: rgba(255,255,255,0.98);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  backdrop-filter: blur(6px);
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 16px;
+    padding: 12px 12px;
+  }
+
+  transition: background 240ms ease, border-color 240ms ease, color 240ms ease;
+
+  &.transparent {
+    /* Use a subtle dark translucent bar to ensure contrast over varied hero images */
+    background: linear-gradient(rgba(11,18,32,0.28), rgba(11,18,32,0.18));
+    border-bottom-color: rgba(255,255,255,0.06);
+    backdrop-filter: blur(6px);
+
+    .logo { color: #fff; text-shadow: 0 2px 8px rgba(11,18,32,0.55); }
+    .nav-link {
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(11,18,32,0.45);
+      background: rgba(255,255,255,0.02);
+    }
+    /* Ensure material icons and buttons show clearly */
+    .right mat-icon, .right button, .right .mat-icon {
+      color: #fff !important;
+      text-shadow: 0 1px 4px rgba(11,18,32,0.5);
+    }
+    .search-box { border-color: rgba(255,255,255,0.12); }
+    .header-inner { padding: 18px 12px; }
+  }
+
+  .left { display:flex; align-items:center; gap:16px; }
+  .logo { font-weight:800; letter-spacing:1px; font-size:20px; text-decoration:none; color:#0b1220; }
+
+  .nav { display:flex; gap:18px; align-items:center; }
+  .nav-link {
+    color:#222;
+    text-decoration:none;
+    font-weight:600;
+    background:none;
+    border:0;
+    cursor:pointer;
+    padding:10px 12px;
+    border-radius:8px;
+    transition: all 160ms ease;
+  }
+  .nav-link:hover { color:#0b1220; background: rgba(11,18,32,0.04); transform: translateY(-1px); }
+
+  .center { flex:1; display:flex; justify-content:center; align-items:center; }
+
+  .nav .dropdown { position:relative; }
+  .nav .dropdown .dropdown-toggle { @extend .nav-link; }
+  .nav .dropdown .dropdown-menu {
+    position:absolute;
+    top:calc(100% + 8px);
+    left:0;
+    background:#fff;
+    border:1px solid rgba(0,0,0,0.06);
+    box-shadow:0 10px 30px rgba(11,18,32,0.08);
+    border-radius:8px;
+    min-width:220px;
+    padding:6px 0;
+    display:none;
+    z-index:1200;
+  }
+  .nav .dropdown .dropdown-menu li { list-style:none; padding:10px 16px; cursor:pointer; }
+  .nav .dropdown .dropdown-menu li:hover { background:#f7f7f7; }
+  .nav .dropdown:hover .dropdown-menu { display:block; }
+
+  .search-box { display:flex; align-items:center; gap:8px; border:1px solid #eee; padding:6px 10px; border-radius:28px; }
+  .search-box input { border:0; outline:0; min-width:260px; }
+
+  .right { display:flex; align-items:center; gap:10px; }
+
+  .guest-logins { display:flex; gap:8px; align-items:center; }
+  .guest-logins button { padding:6px 10px; font-weight:600; }
+
+  .guest-menu { position:relative; }
+  .guest-menu-list { position:absolute; right:0; top:calc(100% + 8px); background:#fff; color:#222; list-style:none; padding:6px 0; border-radius:8px; box-shadow:0 10px 30px rgba(11,18,32,0.08); min-width:160px; }
+  .guest-menu-list { padding:10px 0; }
+  .guest-menu-list li { padding:8px 12px; }
+  .guest-menu-list li + li { margin-top:6px; }
+  .guest-menu-list::before { content: ''; display:block; height:6px; }
+  .guest-menu-list li button { width:100%; text-align:left; }
+
+  /* Force visibility for stroked buttons inside dropdowns */
+  .guest-menu-list button[mat-stroked-button], .user-menu-list button[mat-stroked-button] {
+    opacity: 1 !important;
+    color: #111 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    border-color: rgba(11,18,32,0.08) !important;
+    z-index: 1300 !important;
+  }
+
+  /* Override transparent header button color so dropdown text remains readable */
+  .guest-menu-list button, .guest-menu-list li, .user-menu-list li, .user-menu-list li * {
+    color: #222 !important;
+    text-shadow: none !important;
+  }
+
+  .guest-menu-list li:hover, .user-menu-list li:hover { background:#f7f7f7; }
+
+  /* Ensure dropdowns remain readable when header becomes transparent */
+  .eco-briotex-header.transparent .guest-menu-list,
+  .eco-briotex-header.transparent .user-menu-list {
+    background: #ffffff !important;
+    color: #111 !important;
+    box-shadow: 0 12px 36px rgba(11,18,32,0.16) !important;
+    border: 0 !important;
+  }
+
+  .eco-briotex-header.transparent .guest-menu-list button,
+  .eco-briotex-header.transparent .user-menu-list button,
+  .eco-briotex-header.transparent .guest-menu-list .mat-button-wrapper,
+  .eco-briotex-header.transparent .user-menu-list .mat-button-wrapper {
+    color: #111 !important;
+    text-shadow: none !important;
+  }
+
+  /* Stronger overrides scoped to the right-aligned dropdowns to beat .right button rules */
+  .eco-briotex-header.transparent .right .guest-menu-list,
+  .eco-briotex-header.transparent .right .user-menu-list,
+  .eco-briotex-header.transparent .right .guest-menu-list *,
+  .eco-briotex-header.transparent .right .user-menu-list * {
+    color: #111 !important;
+    text-shadow: none !important;
+  }
+
+  .eco-briotex-header.transparent .right .guest-menu-list button.mat-button,
+  .eco-briotex-header.transparent .right .user-menu-list button.mat-button {
+    color: #111 !important;
+    background: transparent !important;
+  }
+
+  .user-menu { position:relative; }
+  .icon-btn { background:none; border:0; padding:8px; border-radius:6px; }
+  .user-menu-list { position:absolute; right:0; top:calc(100% + 8px); background:#fff; color:#222; list-style:none; padding:6px 0; border-radius:8px; box-shadow:0 10px 30px rgba(11,18,32,0.08); min-width:140px; }
+  .user-menu-list li { padding:10px 14px; cursor:pointer; }
+  .user-menu-list li:hover { background:#f7f7f7; }
+  .user-menu-list li:focus { outline:none; background:#f0f0f0; }
+
+  /* Dark header variant (useful for hero overlays) */
+  &.dark {
+    background: #0b1220;
+    color: #fff;
+    .logo { color: #fff; }
+    .nav-link { color: rgba(255,255,255,0.9); }
+    .nav .dropdown .dropdown-menu { background: #0f1724; color:#ddd; border-color: rgba(255,255,255,0.04); }
+    .nav .dropdown .dropdown-menu li:hover { background: rgba(255,255,255,0.03); }
+  }
+
+  @media (max-width: 768px) {
+    .nav { display:none; }
+    .center { display:none; }
+    .header-inner { padding:10px; }
+    .search-box input { min-width:120px; }
+  }
+}
